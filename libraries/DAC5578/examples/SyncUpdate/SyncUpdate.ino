@@ -12,6 +12,7 @@ DAC5578 dac(0x4C, DAC7578_RES);
 
 void setup() {
     Serial.begin(115200);
+    delay(2000);
     Wire.begin();
 
     if (!dac.begin()) {

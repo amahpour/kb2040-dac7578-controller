@@ -14,6 +14,7 @@ DAC5578 dac(0x4C, DAC7578_RES);  // Address 0x4C (Adafruit default), 12-bit
 
 void setup() {
     Serial.begin(115200);
+    delay(2000);
     Wire.begin();
 
     if (!dac.begin()) {
@@ -30,15 +31,18 @@ void setup() {
 }
 
 void loop() {
-    // Ramp channel A from 0 to full scale
-    for (uint16_t val = 0; val <= dac.getMaxValue(); val++) {
+    uint16_t maxVal = dac.getMaxValue();
+    Serial.print("Ramping CH_A up   0 -> "); Serial.println(maxVal);
+    for (uint16_t val = 0; val <= maxVal; val++) {
         dac.writeAndUpdate(DAC_CH_A, val);
-        delay(10);
+        delay(1);
     }
+    Serial.println("  ramp up done.");
 
-    // Ramp channel A back down
-    for (int32_t val = dac.getMaxValue(); val >= 0; val--) {
+    Serial.print("Ramping CH_A down "); Serial.print(maxVal); Serial.println(" -> 0");
+    for (int32_t val = maxVal; val >= 0; val--) {
         dac.writeAndUpdate(DAC_CH_A, (uint16_t)val);
-        delay(10);
+        delay(1);
     }
+    Serial.println("  ramp down done.");
 }
