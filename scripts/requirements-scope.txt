@@ -1,0 +1,3 @@
+# For scope_debug.py - Rigol MSO5074 control
+pymso5000-tspspi>=0.0.10
+numpy>=1.22
